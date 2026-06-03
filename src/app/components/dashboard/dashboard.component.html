@@ -1,0 +1,54 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard-container">
+  <mat-card class="welcome-card">
+    <mat-card-header>
+      <mat-card-title>Bienvenido</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (currentUser()) {
+        <p>Hola {{ currentUser()?.email }}, bienvenido al sistema GymSystem.</p>
+      }
+      <p>Aquí podrás gestionar los miembros, clases, punto de venta y más.</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Quick Stats -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-header>
+        <mat-card-title>Miembros Activos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">125</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-header>
+        <mat-card-title>Ingresos del Mes</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">$45,230</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-header>
+        <mat-card-title>Nuevos Miembros</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">12</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-header>
+        <mat-card-title>Clases Hoy</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">8</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

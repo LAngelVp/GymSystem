@@ -1,0 +1,74 @@
+<mat-toolbar color="primary" class="navbar">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <span class="navbar-logo">
+      <mat-icon class="logo-icon">fitness_center</mat-icon>
+      GymSystem
+    </span>
+
+    <!-- Navigation Links -->
+    <nav class="navbar-nav">
+      <a
+        mat-button
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </a>
+
+      <a
+        mat-button
+        routerLink="/members"
+        routerLinkActive="active"
+        class="nav-link"
+      >
+        <mat-icon>people</mat-icon>
+        <span>Miembros</span>
+      </a>
+
+      <a
+        mat-button
+        routerLink="/point-of-sale"
+        routerLinkActive="active"
+        class="nav-link"
+      >
+        <mat-icon>point_of_sale</mat-icon>
+        <span>Punto de Venta</span>
+      </a>
+    </nav>
+
+    <!-- Spacer -->
+    <span class="navbar-spacer"></span>
+
+    <!-- User Menu -->
+    <div class="user-menu">
+      <span class="user-email" *ngIf="currentUser()">
+        {{ currentUser()?.email }}
+      </span>
+
+      <button
+        mat-icon-button
+        [matMenuTriggerFor]="menu"
+        matTooltip="Menú de usuario"
+        class="menu-button"
+      >
+        <mat-icon>account_circle</mat-icon>
+      </button>
+
+      <mat-menu #menu="matMenu">
+        <a mat-menu-item routerLink="/profile">
+          <mat-icon>person</mat-icon>
+          <span>Mi Perfil</span>
+        </a>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon color="warn">logout</mat-icon>
+          <span>Cerrar Sesión</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</mat-toolbar>
